@@ -1960,6 +1960,7 @@
     if(ev)ev.preventDefault();
     if(window.google&&google.accounts&&google.accounts.id){
       google.accounts.id.initialize({client_id:GIS_CLIENT,callback:onCredential});
+      openEntryGate();
       google.accounts.id.renderButton(document.getElementById("gisBtn"),{theme:"outline",size:"large",text:"signin_with",shape:"pill",locale:"ar"});showToast("اختار حسابك من زر جوجل اللي ظهر تحت.","");
     }else showToast("تسجيل الدخول بيتحمّل.","استنى ثانية وحاول تاني.");
   }
