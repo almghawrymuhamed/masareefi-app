@@ -372,7 +372,7 @@
         <span class="saved" id="savedLabel"></span>
       </div>
       <div class="actions">
-        <a class="btn" id="modeGoogleBtn" href="#"></a>
+        <a class="btn" id="modeGoogleBtn" href="https://almghawrymuhamed.github.io/masareefi-app/"></a>
         <button class="btn ghost" id="modeSwitchBtn" type="button">طريقة الدخول</button>
       </div>
     </div>
@@ -632,7 +632,7 @@
         <span class="d">ابدأ على طول من غير تسجيل. حساباتك وعملياتك بتتحفظ على التليفون أو المتصفح ده بس، وبتفضل موجودة لما تقفل التطبيق وتفتحه تاني.</span>
       </span>
     </button>
-    <a class="entry-option" id="googleBtn" href="#">
+    <a class="entry-option" id="googleBtn" href="https://almghawrymuhamed.github.io/masareefi-app/">
       <span class="ic google" id="googleIcon"></span>
       <span>
         <span class="t">تسجيل الدخول بحساب جوجل <span class="pill">مزامنة سحابية</span></span>
@@ -1929,7 +1929,7 @@
     showToast("أهلاً بيك كضيف.","بياناتك هتتحفظ على الجهاز ده تلقائيًا مع كل عملية، من غير أي حساب.");
     if(firstTime)setTimeout(openAccountForm,450);
   }
-  var CLOUD_API="https://script.google.com/macros/s/AKfycbx54QkEL-bNGZnMIbzD-lJl1XbLxg3yox0rEgpZMLmRYx8vyk166Ij6toquzhQnP46P/exec";
+  var CLOUD_API="https://script.google.com/macros/s/AKfycbxM09awffqwPRXwxKocqQg_XHdJm63DfhOlknSpUmLnq-BUHZ2gUv-5YiTKSxQFuAM4/exec";
   var GIS_CLIENT="830902549202-4moueu1b0qptvmf7oaiqmutlj1levjrg.apps.googleusercontent.com";
   function cloudSaveApi(){
     if(!window.__credential)return;
@@ -1955,6 +1955,7 @@
     document.body.appendChild(sc);
   }
   function onGoogleSignInClick(ev){
+    if(location.hostname.indexOf("github.io")<0)return;
     if(ev)ev.preventDefault();
     if(window.google&&google.accounts&&google.accounts.id){
       google.accounts.id.initialize({client_id:GIS_CLIENT,callback:onCredential});
