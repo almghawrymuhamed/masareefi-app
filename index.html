@@ -2129,6 +2129,7 @@
   $("modeGoogleBtn").innerHTML=ICONS.googleG+" تسجيل الدخول بجوجل";
   $("guestBtn").addEventListener("click",chooseGuest);
   $("googleBtn").addEventListener("click",onGoogleSignInClick);
+  if(location.hostname.indexOf("github.io")>=0){var gisTries=0;var gisTimer=setInterval(function(){gisTries++;if(window.google&&google.accounts&&google.accounts.id){clearInterval(gisTimer);google.accounts.id.initialize({client_id:GIS_CLIENT,callback:onCredential});var gb=document.getElementById("gisBtn");if(gb)google.accounts.id.renderButton(gb,{theme:"outline",size:"large",text:"signin_with",shape:"pill",locale:"ar",width:280});}else if(gisTries>40)clearInterval(gisTimer);},250);}
   $("modeGoogleBtn").addEventListener("click",onGoogleSignInClick);
   $("modeSwitchBtn").addEventListener("click",openEntryGate);
   $("entryCloseBtn").addEventListener("click",closeEntryGate);
