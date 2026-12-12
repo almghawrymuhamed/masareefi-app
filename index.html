@@ -639,6 +639,7 @@
         <span class="d">هيفتح صفحة جوجل تسجّل دخولك، وبياناتك بتتحفظ في Google Drive بتاعك إنت بس، فتقدر تفتحها من أي تليفون أو كمبيوتر بنفس الحساب.</span>
       </span>
     </a>
+    <div id="gisBtn" style="display:flex;justify-content:center;margin:10px 0"></div>
     <p class="entry-note">تقدر تبدأ كضيف دلوقتي وتسجّل بجوجل بعدين من الصفحة الرئيسية. ولو جمعت بيانات كضيف وعايز تنقلها لحساب جوجل، صدّر نسخة من قسم «وصول Muse والمزامنة» واستوردها بعد تسجيل الدخول — بيانات الضيف مش بتتنقل لوحدها.</p>
     <button class="btn ghost entry-close" id="entryCloseBtn" type="button" hidden>رجوع من غير تغيير</button>
   </div>
@@ -1959,7 +1960,7 @@
     if(ev)ev.preventDefault();
     if(window.google&&google.accounts&&google.accounts.id){
       google.accounts.id.initialize({client_id:GIS_CLIENT,callback:onCredential});
-      google.accounts.id.prompt();
+      google.accounts.id.renderButton(document.getElementById("gisBtn"),{theme:"outline",size:"large",text:"signin_with",shape:"pill",locale:"ar"});showToast("اختار حسابك من زر جوجل اللي ظهر تحت.","");
     }else showToast("تسجيل الدخول بيتحمّل.","استنى ثانية وحاول تاني.");
   }
 
