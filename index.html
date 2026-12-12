@@ -25,13 +25,28 @@
       --green:#5fce96; --green-soft:#173527; --shadow:0 10px 30px rgba(0,0,0,.35);
     }
   }
+  /* لون مميز لكل صفحة: الخلفية والأزرار والعناوين بتتغير مع التنقل */
+  body[data-page="home"]{--bg:#eef3f1;--surface2:#e3ede9;--line:#d3dfda;--brand:#0c6b58;--brand-ink:#ffffff;--brand-soft:#d9ece5;--shadow:0 10px 30px rgba(12,60,48,.10)}
+  body[data-page="accounts"]{--bg:#f7eef3;--surface2:#f0dde7;--line:#e3c9d6;--brand:#a4135c;--brand-ink:#ffffff;--brand-soft:#f6dbe8;--shadow:0 10px 30px rgba(120,20,70,.10)}
+  body[data-page="transactions"]{--bg:#edf1fa;--surface2:#dde6f6;--line:#c9d6ef;--brand:#175cd3;--brand-ink:#ffffff;--brand-soft:#dbe7fd;--shadow:0 10px 30px rgba(20,70,160,.10)}
+  body[data-page="analytics"]{--bg:#e9f4f7;--surface2:#d7ebf1;--line:#bcdde7;--brand:#0e7490;--brand-ink:#ffffff;--brand-soft:#d2edf4;--shadow:0 10px 30px rgba(10,90,115,.10)}
+  body[data-page="plans"]{--bg:#f1eefa;--surface2:#e4dcf6;--line:#d2c4ef;--brand:#6d28d9;--brand-ink:#ffffff;--brand-soft:#e6dcfb;--shadow:0 10px 30px rgba(90,40,170,.10)}
+  body[data-page="cart"]{--bg:#fbf1e8;--surface2:#f6e3d2;--line:#eed2b8;--brand:#c2410c;--brand-ink:#ffffff;--brand-soft:#fbe3d3;--shadow:0 10px 30px rgba(160,70,15,.10)}
+  @media (prefers-color-scheme: dark){
+    body[data-page="home"]{--bg:#0d1513;--surface:#16211e;--surface2:#1d2b27;--line:#2a3b35;--brand:#2fae8d;--brand-ink:#06231b;--brand-soft:#173a31}
+    body[data-page="accounts"]{--bg:#170e13;--surface:#22161d;--surface2:#2d1d27;--line:#422b38;--brand:#f472b6;--brand-ink:#3b0a22;--brand-soft:#3d1a2e}
+    body[data-page="transactions"]{--bg:#0c1220;--surface:#141d30;--surface2:#1b2740;--line:#2a3a5c;--brand:#6aa6ff;--brand-ink:#081c40;--brand-soft:#1a2f57}
+    body[data-page="analytics"]{--bg:#0a1518;--surface:#122228;--surface2:#182e35;--line:#25434c;--brand:#38b6d3;--brand-ink:#05303d;--brand-soft:#143a45}
+    body[data-page="plans"]{--bg:#130e1f;--surface:#1d1730;--surface2:#271f40;--line:#3a2f5c;--brand:#a78bfa;--brand-ink:#241145;--brand-soft:#2e2260}
+    body[data-page="cart"]{--bg:#1a120b;--surface:#271b12;--surface2:#332416;--line:#4a3520;--brand:#fb923c;--brand-ink:#431407;--brand-soft:#42260f}
+  }
   *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-bottom:130px}
   body{
     margin:0;background:var(--bg);color:var(--ink);
     font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
     padding-bottom:calc(var(--nav-h) + 28px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    line-height:1.55;
+    line-height:1.55;transition:background-color .35s ease;
   }
   button,input,select,textarea{font:inherit;color:inherit}
   button{cursor:pointer}
@@ -55,7 +70,7 @@
   section{margin-top:26px}
   .view>section:first-child,.view>.hero{margin-top:0}
   .sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-  .sec-head h2{font-size:1.25rem;margin:0}
+  .sec-head h2{font-size:1.25rem;margin:0;color:var(--brand)}
   .sec-head .hint{color:var(--muted);font-size:.88rem;margin:0}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
   .empty{padding:28px 20px;text-align:center;color:var(--muted)}
@@ -219,8 +234,24 @@
     padding:8px 2px 7px;min-height:var(--nav-h);color:var(--muted);font-size:.72rem;font-weight:600;line-height:1.25;
   }
   .tabbar button svg{width:23px;height:23px}
-  .tabbar button[aria-selected="true"]{color:var(--brand)}
-  .tabbar button[aria-selected="true"] svg{background:var(--brand-soft);border-radius:999px;padding:3px 12px;width:47px;height:29px}
+  /* أيقونة كل صفحة في الشريط اللي تحت بلون صفحتها */
+  .tabbar button[data-tab="home"]{--tab:#0c6b58;--tab-soft:#d9ece5}
+  .tabbar button[data-tab="accounts"]{--tab:#a4135c;--tab-soft:#f6dbe8}
+  .tabbar button[data-tab="transactions"]{--tab:#175cd3;--tab-soft:#dbe7fd}
+  .tabbar button[data-tab="analytics"]{--tab:#0e7490;--tab-soft:#d2edf4}
+  .tabbar button[data-tab="plans"]{--tab:#6d28d9;--tab-soft:#e6dcfb}
+  .tabbar button[data-tab="cart"]{--tab:#c2410c;--tab-soft:#fbe3d3}
+  @media (prefers-color-scheme: dark){
+    .tabbar button[data-tab="home"]{--tab:#2fae8d;--tab-soft:#173a31}
+    .tabbar button[data-tab="accounts"]{--tab:#f472b6;--tab-soft:#3d1a2e}
+    .tabbar button[data-tab="transactions"]{--tab:#6aa6ff;--tab-soft:#1a2f57}
+    .tabbar button[data-tab="analytics"]{--tab:#38b6d3;--tab-soft:#143a45}
+    .tabbar button[data-tab="plans"]{--tab:#a78bfa;--tab-soft:#2e2260}
+    .tabbar button[data-tab="cart"]{--tab:#fb923c;--tab-soft:#42260f}
+  }
+  .tabbar button svg{color:var(--tab);opacity:.72}
+  .tabbar button[aria-selected="true"]{color:var(--tab)}
+  .tabbar button[aria-selected="true"] svg{background:var(--tab-soft);border-radius:999px;padding:3px 12px;width:47px;height:29px;opacity:1}
   .fab{
     position:fixed;inset-inline-end:16px;z-index:49;width:58px;height:58px;border-radius:50%;border:none;
     bottom:calc(var(--nav-h) + 16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
@@ -259,6 +290,42 @@
   .toast{position:fixed;inset-inline:16px;bottom:calc(var(--nav-h) + 86px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:70;max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);font-weight:600;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
   .toast.show{opacity:1;transform:none}
   .toast small{display:block;font-weight:500;opacity:.85}
+
+  /* شاشة اختيار الدخول: ضيف على الجهاز أو حساب جوجل */
+  .entry-gate{position:fixed;inset:0;z-index:80;display:none;overflow:auto;
+    background:linear-gradient(160deg,var(--brand) 0%,#084c3e 70%);padding:22px 16px calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  @media (prefers-color-scheme: dark){.entry-gate{background:linear-gradient(160deg,#145c4b,#07231c 70%)}}
+  .entry-gate.open{display:flex}
+  .entry-card{margin:auto;width:100%;max-width:520px;background:var(--surface);color:var(--ink);
+    border-radius:26px;padding:28px 22px 22px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+  .entry-card .mark{width:60px;height:60px;border-radius:18px;background:var(--brand-soft);color:var(--brand);
+    display:grid;place-items:center;margin-bottom:14px}
+  .entry-card .mark svg{width:32px;height:32px}
+  .entry-card h1{font-size:1.55rem;margin:0 0 6px;line-height:1.35}
+  .entry-card .lead{color:var(--muted);margin:0 0 20px}
+  .entry-option{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:start;text-decoration:none;
+    border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:18px;padding:17px 16px;margin-bottom:12px}
+  .entry-option:hover{border-color:var(--brand)}
+  .entry-option .ic{width:50px;height:50px;border-radius:15px;background:var(--brand-soft);color:var(--brand);
+    display:grid;place-items:center;flex:none}
+  .entry-option .ic svg{width:27px;height:27px}
+  .entry-option .ic.google{background:#ffffff;border:1px solid var(--line)}
+  .entry-option .ic.google svg{width:28px;height:28px}
+  .entry-option .t{font-weight:700;font-size:1.08rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .entry-option .d{color:var(--muted);font-size:.92rem;margin-top:3px}
+  .entry-note{color:var(--muted);font-size:.86rem;margin:6px 2px 0;line-height:1.7}
+  .entry-close{width:100%;margin-top:14px}
+  .entry-close[hidden]{display:none!important}
+  .mode-card{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;margin-top:14px;flex-wrap:wrap}
+  .mode-card .ic{width:44px;height:44px;border-radius:13px;background:var(--brand-soft);color:var(--brand);
+    display:grid;place-items:center;flex:none}
+  .mode-card .ic svg{width:24px;height:24px}
+  .mode-card .main{flex:1;min-width:200px}
+  .mode-card b{display:block}
+  .mode-card .d{color:var(--muted);font-size:.9rem}
+  .mode-card .saved{color:var(--green);font-size:.86rem;font-weight:600}
+  .mode-card .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .g-mark{width:18px;height:18px;flex:none}
   @media (max-width:680px){
     .wrap{padding:14px 12px 8px}
     .hero{padding:18px 16px 16px;border-radius:20px}
@@ -281,7 +348,7 @@
   @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
+<body data-page="home">
 <main class="wrap">
 
   <!-- الرئيسية -->
@@ -297,6 +364,18 @@
       </div>
     </div>
     <div id="homeAlerts"></div>
+    <div class="card mode-card" id="modeCard">
+      <span class="ic" id="modeIcon"></span>
+      <div class="main">
+        <b id="modeTitle">شغال كضيف</b>
+        <span class="d" id="modeText">بياناتك بتتحفظ على التليفون أو المتصفح ده بس، من غير أي حساب.</span>
+        <span class="saved" id="savedLabel"></span>
+      </div>
+      <div class="actions">
+        <a class="btn" id="modeGoogleBtn" href="#"></a>
+        <button class="btn ghost" id="modeSwitchBtn" type="button">طريقة الدخول</button>
+      </div>
+    </div>
     <section aria-labelledby="readerTitle">
       <div class="sec-head"><div><h2 id="readerTitle">القراءة والتسجيل التلقائي</h2>
         <p class="hint">في الـAPK: SMS البنك وإشعارات البرامج المفعّلة بتتسجل لوحدها.</p></div></div>
@@ -333,6 +412,16 @@
       <div class="sec-head"><h2 id="homeRecentTitle">آخر العمليات</h2>
         <button class="btn ghost small" type="button" data-goto="transactions">عرض الكل</button></div>
       <div class="card" style="padding:6px 16px" id="homeRecent"></div>
+    </section>
+    <section aria-labelledby="appSettingsTitle">
+      <div class="sec-head"><div><h2 id="appSettingsTitle">إعدادات التطبيق</h2>
+        <p class="hint">اسمك اللي بيظهر في التطبيق وحسابك المسجّل.</p></div></div>
+      <div class="card">
+        <label class="field"><span>الاسم الظاهر</span>
+          <input id="profileNameInput" type="text" placeholder="اكتب اسمك" autocomplete="name"></label>
+        <button class="btn primary" type="button" id="profileNameSave">حفظ الاسم</button>
+        <p class="hint" id="profileEmailLine" style="margin-top:10px"></p>
+      </div>
     </section>
     <section aria-labelledby="toolsTitle">
       <div class="sec-head"><div><h2 id="toolsTitle">وصول Muse والمزامنة</h2>
@@ -530,6 +619,31 @@
   </div>
 </div>
 
+<!-- شاشة اختيار الدخول -->
+<div class="entry-gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <div class="entry-card">
+    <span class="mark" id="entryMark"></span>
+    <h1 id="entryTitle">أهلاً بيك في تطبيق المصاريف</h1>
+    <p class="lead">اختار هتشتغل إزاي: كضيف وبياناتك على تليفونك، أو بحساب جوجل وبياناتك متزامنة على Google Drive بتاعك.</p>
+    <button class="entry-option" id="guestBtn" type="button">
+      <span class="ic" id="guestIcon"></span>
+      <span>
+        <span class="t">أكمل كضيف <span class="pill green">من غير حساب</span></span>
+        <span class="d">ابدأ على طول من غير تسجيل. حساباتك وعملياتك بتتحفظ على التليفون أو المتصفح ده بس، وبتفضل موجودة لما تقفل التطبيق وتفتحه تاني.</span>
+      </span>
+    </button>
+    <a class="entry-option" id="googleBtn" href="#">
+      <span class="ic google" id="googleIcon"></span>
+      <span>
+        <span class="t">تسجيل الدخول بحساب جوجل <span class="pill">مزامنة سحابية</span></span>
+        <span class="d">هيفتح صفحة جوجل تسجّل دخولك، وبياناتك بتتحفظ في Google Drive بتاعك إنت بس، فتقدر تفتحها من أي تليفون أو كمبيوتر بنفس الحساب.</span>
+      </span>
+    </a>
+    <p class="entry-note">تقدر تبدأ كضيف دلوقتي وتسجّل بجوجل بعدين من الصفحة الرئيسية. ولو جمعت بيانات كضيف وعايز تنقلها لحساب جوجل، صدّر نسخة من قسم «وصول Muse والمزامنة» واستوردها بعد تسجيل الدخول — بيانات الضيف مش بتتنقل لوحدها.</p>
+    <button class="btn ghost entry-close" id="entryCloseBtn" type="button" hidden>رجوع من غير تغيير</button>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
@@ -559,7 +673,8 @@
     chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>',
     message:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>',
     bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
-    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    googleG:'<svg class="g-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>'
   };
   var TABS = [
     {id:"home",label:"الرئيسية",icon:"home"},
@@ -613,13 +728,15 @@
     return out;
   }
 
-  var state = {accounts:[],transactions:[],subscriptions:[],debts:[],installments:[],goals:[],cart:[],budget:0,pending:[],autoRecord:true,
+  var state = {profileName:"",accounts:[],transactions:[],subscriptions:[],debts:[],installments:[],goals:[],cart:[],budget:0,pending:[],autoRecord:true,
                autoSettings:defaultAutoSettings(),
                planOrder:["subscriptions","budget","debts","installments","goals","widget"]};
   /* حالة جسر أندرويد (نسخة APK) */
   var nativeDetected=false,nativeRestoreWait=false,nativeQueue=[],nativeProcessedIds={},
       nativeLastIncoming="",nativeSeq=0,nativeSaveTimer=null,nativeRestoreTimer=null,lastAutoRecordText="";
   var period = "all", txType = "expense", txCategory = "", confirmAction = null, toastTimer = null, formHandler = null;
+  /* طريقة الدخول: "guest" = الحفظ على الجهاز ده، وتسجيل جوجل بيفتح النسخة السحابية على Drive المستخدم */
+  var entryMode = "", lastSavedAt = null;
 
   function $(id){return document.getElementById(id);}
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -691,6 +808,7 @@
 
   /* ---------- tabs ---------- */
   function gotoTab(id){
+    document.body.setAttribute("data-page",id);
     TABS.forEach(function(t){
       $("view-"+t.id).classList.toggle("active",t.id===id);
     });
@@ -969,7 +1087,7 @@
     }).join("")+"</div>";
   }
 
-  function render(){renderMain();renderAnalytics();renderPlans();renderCart();renderReader();bindDynamic();scheduleNativeStateSave();}
+  function render(){renderMain();renderAnalytics();renderPlans();renderCart();renderReader();renderModeCard();bindDynamic();scheduleNativeStateSave();}
 
   /* ---------- قارئ رسائل البنك وإنستا باي وSMS ---------- */
   function normalizeDigits(s){
@@ -1589,10 +1707,11 @@
     return {app:"expense-tracker",version:3,exportedAt:new Date().toISOString(),
       accounts:state.accounts,transactions:state.transactions,subscriptions:state.subscriptions,debts:state.debts,
       installments:state.installments,goals:state.goals,cart:state.cart,budget:state.budget,
-      planOrder:state.planOrder,pending:state.pending,autoRecord:state.autoRecord,autoSettings:state.autoSettings};
+      planOrder:state.planOrder,pending:state.pending,profileName:state.profileName||"",autoRecord:state.autoRecord,autoSettings:state.autoSettings};
   }
   function applyBackup(data){
     if(!data||!Array.isArray(data.accounts)||!Array.isArray(data.transactions))return false;
+    state.profileName=String(data.profileName||"");
     state.accounts=data.accounts.filter(function(a){return a&&a.id&&a.name;}).map(function(a){
       return {id:String(a.id),name:String(a.name),type:TYPE_LABELS[a.type]?a.type:"other",opening:Number(a.opening)||0,matchKey:String(a.matchKey||"")};});
     var ids={};state.accounts.forEach(function(a){ids[a.id]=true;});
@@ -1710,6 +1829,14 @@
     if(!localStorageReady)return;
     try{
       window.localStorage.setItem(LOCAL_STORAGE_KEY,JSON.stringify(buildBackup()));
+      if(window.__cloudLoaded&&window.google&&google.script&&google.script.run){
+        clearTimeout(window.__cloudSaveTimer);
+        window.__cloudSaveTimer=setTimeout(function(){
+          google.script.run.withFailureHandler(function(){}).saveMasareefData(JSON.stringify(buildBackup()));
+        },800);
+      }
+      if(window.__cloudLoaded&&window.__credential){clearTimeout(window.__apiSaveTimer);window.__apiSaveTimer=setTimeout(cloudSaveApi,800);}
+      lastSavedAt=new Date();updateSavedLabel();
     }catch(e){
       if(!localSaveWarned&&hasAnyData()){
         localSaveWarned=true;
@@ -1727,6 +1854,112 @@
     var data=null;
     try{data=JSON.parse(raw);}catch(e){return;}
     if(data)applyBackup(data);
+  }
+
+  /* ---------- طريقة الدخول: ضيف على الجهاز أو حساب جوجل ----------
+     الضيف: البيانات بتتحفظ في localStorage على الجهاز ده وبتتقرأ عند كل فتح.
+     جوجل: زرار بيفتح النسخة السحابية (Apps Script) في تبويب جديد، جوجل بيطلب
+     تسجيل الدخول هناك والبيانات بتتحفظ في Drive المستخدم نفسه. مفيش كلمة سر
+     بتعدي على الصفحة دي ولا بتتخزن فيها. */
+  var ENTRY_MODE_KEY="masareef-entry-mode-v1";
+  function updateSavedLabel(){
+    var el=$("savedLabel");if(!el)return;
+    if(lastSavedAt&&hasAnyData()){
+      var t="";
+      try{t=lastSavedAt.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});}catch(e){}
+      el.textContent="✓ اتحفظ على الجهاز"+(t?" — آخر حفظ "+t:"")+".";
+    }else if(hasAnyData()){
+      el.textContent="✓ بياناتك محفوظة على الجهاز ده.";
+    }else el.textContent="";
+  }
+  function renderModeCard(){
+    $("modeIcon").innerHTML=ICONS.wallet;
+    if(entryMode==="google"){
+      var who=state.profileName||window.__cloudUser||"حساب جوجل";
+      $("modeTitle").textContent="مسجّل دخول — "+who;
+      $("modeText").textContent="بياناتك بتتحفظ في Google Drive بتاعك وبتتزامن على كل أجهزتك.";
+      var gb=$("modeGoogleBtn");if(gb){gb.hidden=true;gb.style.display="none";}
+      var sb=$("modeSwitchBtn");if(sb){sb.hidden=true;sb.style.display="none";}
+      var pn=$("profileNameInput");if(pn&&document.activeElement!==pn)pn.value=state.profileName||"";
+      var pe=$("profileEmailLine");if(pe)pe.textContent=window.__cloudUser?("الحساب المسجّل: "+window.__cloudUser):"";
+      var sl=$("savedLabel");if(sl)sl.textContent=window.__cloudLoaded?"✓ متزامن مع حساب جوجل":"بيزامن مع حساب جوجل…";
+      return;
+    }
+    $("modeTitle").textContent="شغال كضيف — الحفظ على الجهاز";
+    $("modeText").textContent="بياناتك بتتحفظ على التليفون أو المتصفح ده بس، من غير أي حساب. عايزها على كل أجهزتك؟ سجّل دخول بحساب جوجل وهتتحفظ في Google Drive بتاعك.";
+    updateSavedLabel();
+  }
+  function persistEntryMode(){
+    try{window.localStorage.setItem(ENTRY_MODE_KEY,entryMode);}catch(e){}
+  }
+  function requestPersistentStorage(){
+    /* نطلب من المتصفح ما يمسحش بيانات الضيف لما المساحة تضيق */
+    try{
+      if(navigator.storage&&navigator.storage.persist)
+        navigator.storage.persist().catch(function(){});
+    }catch(e){}
+  }
+  function openEntryGate(){
+    $("entryCloseBtn").hidden=!entryMode;
+    $("entryGate").classList.add("open");
+  }
+  function closeEntryGate(){$("entryGate").classList.remove("open");}
+  function maybeShowEntryGate(){
+    if(window.google&&google.script&&google.script.run){
+      entryMode="google";closeEntryGate();renderModeCard();
+      google.script.run.withSuccessHandler(function(txt){
+        try{var d=JSON.parse(txt);if(d&&applyBackup(d)){render();}}catch(e){}
+        window.__cloudLoaded=true;renderModeCard();
+        if(!state.profileName){var nm=window.prompt("أهلاً بيك! اكتب اسمك اللي يظهر في التطبيق:","");if(nm&&nm.trim()){state.profileName=nm.trim();saveLocalData();renderModeCard();}}
+      }).withFailureHandler(function(){window.__cloudLoaded=true;}).getMasareefData();
+      google.script.run.withSuccessHandler(function(u){if(u){window.__cloudUser=u;renderModeCard();}}).withFailureHandler(function(){}).getMasareefUser();
+      return;
+    }
+    if(entryMode){renderModeCard();return;}
+    if(hasAnyData()){
+      /* مستخدم راجع وبياناته موجودة على الجهاز: نكمل كضيف من غير ما نعطله */
+      entryMode="guest";persistEntryMode();requestPersistentStorage();renderModeCard();return;
+    }
+    openEntryGate();
+  }
+  function chooseGuest(){
+    var firstTime=!state.accounts.length;
+    entryMode="guest";persistEntryMode();requestPersistentStorage();
+    closeEntryGate();renderModeCard();saveLocalData();
+    showToast("أهلاً بيك كضيف.","بياناتك هتتحفظ على الجهاز ده تلقائيًا مع كل عملية، من غير أي حساب.");
+    if(firstTime)setTimeout(openAccountForm,450);
+  }
+  var CLOUD_API="https://script.google.com/macros/s/AKfycbx54QkEL-bNGZnMIbzD-lJl1XbLxg3yox0rEgpZMLmRYx8vyk166Ij6toquzhQnP46P/exec";
+  var GIS_CLIENT="830902549202-4moueu1b0qptvmf7oaiqmutlj1levjrg.apps.googleusercontent.com";
+  function cloudSaveApi(){
+    if(!window.__credential)return;
+    try{fetch(CLOUD_API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({credential:window.__credential,data:buildBackup()})});}catch(e){}
+  }
+  function onCredential(resp){
+    window.__credential=resp.credential;
+    var cb="cb"+Date.now();
+    window[cb]=function(r){
+      try{
+        if(r&&r.ok){window.__cloudUser=r.email;entryMode="google";persistEntryMode();closeEntryGate();
+          if(r.data&&applyBackup(r.data))render();
+          window.__cloudLoaded=true;renderModeCard();
+          if(!state.profileName){var nm=window.prompt("أهلاً بيك! اكتب اسمك اللي يظهر في التطبيق:","");if(nm&&nm.trim()){state.profileName=nm.trim();saveLocalData();renderModeCard();}}
+          showToast("تم تسجيل الدخول.","بياناتك هتتحفظ في حسابك وتظهرلك لوحدك.");
+        }else showToast("ما قدرناش نسجّل الدخول.","حاول مرة تانية.");
+      }catch(e){}
+      delete window[cb];
+    };
+    var sc=document.createElement("script");
+    sc.src=CLOUD_API+"?api=get&callback="+cb+"&credential="+encodeURIComponent(resp.credential);
+    sc.onerror=function(){showToast("ما قدرناش نوصل للنسخة السحابية.","حاول مرة تانية.");};
+    document.body.appendChild(sc);
+  }
+  function onGoogleSignInClick(ev){
+    if(ev)ev.preventDefault();
+    if(window.google&&google.accounts&&google.accounts.id){
+      google.accounts.id.initialize({client_id:GIS_CLIENT,callback:onCredential});
+      google.accounts.id.prompt();
+    }else showToast("تسجيل الدخول بيتحمّل.","استنى ثانية وحاول تاني.");
   }
 
   /* ---------- جسر نسخة APK (أندرويد / App Inventor) ----------
@@ -1832,6 +2065,7 @@
     clearTimeout(nativeRestoreTimer);
     processNativeQueue();
     scheduleNativeStateSave();
+    maybeShowEntryGate();
   }
   function processNativePayload(obj){
     if(!obj||typeof obj!=="object")return;
@@ -1886,6 +2120,15 @@
   });
 
   /* ---------- wiring ---------- */
+  $("entryMark").innerHTML=ICONS.wallet;
+  $("guestIcon").innerHTML=ICONS.wallet;
+  $("googleIcon").innerHTML=ICONS.googleG;
+  $("modeGoogleBtn").innerHTML=ICONS.googleG+" تسجيل الدخول بجوجل";
+  $("guestBtn").addEventListener("click",chooseGuest);
+  $("googleBtn").addEventListener("click",onGoogleSignInClick);
+  $("modeGoogleBtn").addEventListener("click",onGoogleSignInClick);
+  $("modeSwitchBtn").addEventListener("click",openEntryGate);
+  $("entryCloseBtn").addEventListener("click",closeEntryGate);
   $("addAccountBtn").innerHTML=ICONS.plus+" حساب جديد";
   $("addCartBtn").innerHTML=ICONS.plus+" حاجة جديدة";
   $("addTxBtn").innerHTML=ICONS.plus;
@@ -2032,15 +2275,22 @@
     o.addEventListener("click",function(e){if(e.target===o)o.classList.remove("open");});
   });
   document.addEventListener("keydown",function(e){
-    if(e.key==="Escape")Array.prototype.forEach.call(document.querySelectorAll(".overlay.open"),function(o){o.classList.remove("open");});
+    if(e.key==="Escape"){Array.prototype.forEach.call(document.querySelectorAll(".overlay.open"),function(o){o.classList.remove("open");});
+      if(entryMode)closeEntryGate();}
   });
 
+  try{entryMode=window.localStorage.getItem(ENTRY_MODE_KEY)||"";}catch(e){entryMode="";}
+  var pns=$("profileNameSave");if(pns)pns.addEventListener("click",function(){var v=$("profileNameInput").value.trim();if(v){state.profileName=v;saveLocalData();renderModeCard();showToast("اتحفظ اسمك.","هيظهر بدل الإيميل في بطاقة الحساب.");}});
   loadLocalData();
   renderAutoSettings();
   render();
   pollNativeBridge();
+  /* في نسخة الـAPK بنستنى استرجاع بيانات الجهاز الأول قبل ما نقرر نعرض شاشة الدخول */
+  if(!nativeDetected)maybeShowEntryGate();
+  else if(entryMode==="guest")requestPersistentStorage();
   setInterval(pollNativeBridge,700);
 })();
 </script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 </body>
 </html>
